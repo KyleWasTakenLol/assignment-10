@@ -346,7 +346,7 @@ app.use((req, res) => {
 
 
 app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', message: 'API is running' });
+    res.json({ status: 'ok', message: 'API is online' });
 });
 
 // Start server
