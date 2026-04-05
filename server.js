@@ -1,3 +1,4 @@
+const cors = require('cors');
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -9,6 +10,7 @@ const PORT = 3000;
 
 // Middleware
 app.use(express.json());
+app.use(cors());
 
 // JWT Authentication Middleware
 function requireAuth(req, res, next) {
@@ -339,6 +341,12 @@ app.use((req, res) => {
         error: 'Endpoint not found',
         message: `${req.method} ${req.path} is not a valid endpoint`
     });
+});
+
+
+
+app.get('/api/health', (req, res) => {
+    res.json({ status: 'ok', message: 'API is running' });
 });
 
 // Start server
