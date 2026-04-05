@@ -355,3 +355,10 @@ app.listen(PORT, () => {
     console.log(`Environment: ${process.env.NODE_ENV}`);
     console.log(`Health check: http://localhost:${PORT}/health`);
 });
+
+app.get('/api/status', (req, res) => {
+    res.json({ 
+        message: 'API is up and running',
+        version: '1.0.0'
+    });
+});
